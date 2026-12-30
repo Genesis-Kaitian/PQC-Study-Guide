@@ -1,0 +1,10 @@
+{% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'assets/lesson.css' | url }}">
+{% endblock %}
+{% block content %}
+  <div class="lesson{% if page.is_index %} stage-guide{% endif %}">
+    {{ super() }}
+  </div>
+{% endblock %}

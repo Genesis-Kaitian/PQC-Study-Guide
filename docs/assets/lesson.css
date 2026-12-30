@@ -1,0 +1,232 @@
+.lesson {
+  color: var(--k-sub);
+  font-family: var(--k-body);
+  font-size: 16px;
+  line-height: 1.94;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+.lesson h1 {
+  margin: 0 0 .6rem;
+  font-family: var(--k-song);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: .03em;
+  color: var(--k-black);
+}
+.lesson h1 + p {
+  margin: 0 0 1.7rem;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--k-dim);
+  letter-spacing: .03em;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--k-line);
+}
+.lesson h2, .lesson h3, .lesson h4 {
+  color: var(--k-black);
+  font-family: var(--k-song);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .03em;
+}
+.lesson h2 { font-size: 23px; margin: 2.1rem 0 .8rem }
+.lesson > h1 + h2 { margin-top: 1.35rem }
+.lesson h3 { font-size: 18px; margin: 1.7rem 0 .55rem; font-family: var(--k-body); font-weight: 600; letter-spacing: .02em }
+.lesson p { margin: .75rem 0 }
+.lesson a {
+  color: var(--k-black);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--k-black) 40%, var(--k-paper));
+  text-underline-offset: .22em;
+  transition: text-decoration-color .2s, opacity .2s;
+}
+.lesson a:hover { color: var(--k-black); text-decoration-color: var(--k-black); text-decoration-thickness: 1.5px }
+.md-typeset .lesson blockquote {
+  background: transparent;
+  border-left: 2px solid var(--k-black);
+  border-color: var(--k-black);
+  border-radius: 0;
+  color: var(--k-sub);
+  padding: 12px 20px;
+  margin: 1.2rem 0;
+  box-shadow: none;
+}
+.lesson blockquote p { margin: 0 }
+.lesson blockquote p + p { margin-top: .5rem }
+.lesson strong { color: var(--k-black); font-weight: 600 }
+
+.lesson .md-typeset__table { display: block; padding-bottom: 0; margin: 1.15rem 0; box-shadow: none; border-radius: 0; background: transparent }
+.lesson .md-typeset__table + .md-typeset__table { margin-top: 0 }
+.lesson table:not([class]) {
+  display: table;
+  width: 100%;
+  border: 1px solid var(--k-line);
+  border-radius: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  box-shadow: none;
+  overflow: visible;
+  font-size: 13.5px;
+  line-height: 1.72;
+  background: transparent;
+}
+.lesson table:not([class]) :is(td, th) {
+  padding: 10px 14px;
+  vertical-align: middle;
+  border: 1px solid var(--k-line);
+  color: var(--k-sub);
+}
+.lesson table:not([class]) th {
+  font-weight: 600;
+  background: var(--k-press);
+  color: var(--k-black);
+  white-space: nowrap;
+  letter-spacing: .03em;
+}
+.lesson table:not([class]) tr { background: transparent; border-bottom: 0 }
+.lesson table:not([class]) tr:hover td { background: color-mix(in srgb, var(--k-press) 55%, transparent) }
+.lesson table:not([class]) td:first-child {
+  white-space: nowrap;
+  font-family: var(--k-body);
+  color: var(--k-black);
+}
+.lesson table:not([class]) td { overflow-wrap: normal }
+
+.lesson hr {
+  margin: 2.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--k-line);
+  height: 0;
+}
+.lesson ul, .lesson ol { padding-left: 1.4rem }
+.lesson ul > li { margin: .4rem 0 }
+.lesson ul > li::marker { color: var(--k-dim) }
+.lesson li > p { margin: .5rem 0 }
+.lesson li > ul, .lesson li > ol { margin: .45rem 0 }
+.lesson li > ul > li { margin: .25rem 0 }
+
+.lesson a[href$=".zip"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid var(--k-black);
+  border-radius: 0;
+  background: var(--k-black);
+  color: var(--k-paper);
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+.lesson a[href$=".zip"]::after { content: "↓"; font-size: 17px; color: inherit }
+.lesson a[href$=".zip"]:hover { background: var(--k-black); color: var(--k-paper); opacity: .84 }
+
+/* Stage guide pages: brush heading, flourish rule, card links */
+.stage-guide { position: relative }
+.stage-guide > h1 {
+  font-family: var(--k-song);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: .03em;
+  line-height: 1.35;
+  margin-bottom: 1.4rem;
+}
+.stage-guide > h1::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 1px;
+  margin-top: 22px;
+  background: var(--k-black);
+}
+.stage-guide > p {
+  font-size: 15.5px;
+  line-height: 2;
+  max-width: 44em;
+}
+.md-typeset .stage-guide > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 12px;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .stage-guide > ul > li { margin: 0; margin-inline-start: 0 }
+.stage-guide > ul > li > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--k-line);
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--k-song);
+  letter-spacing: .02em;
+  color: var(--k-black);
+  text-decoration: none;
+  transition: border-color .2s, background .2s;
+}
+.stage-guide > ul > li > a::after {
+  content: "→";
+  font-family: var(--k-english);
+  font-size: 18px;
+  color: var(--k-dim);
+  flex-shrink: 0;
+  transition: transform .2s, color .2s;
+}
+.stage-guide > ul > li > a:hover {
+  border-color: var(--k-black);
+  background: var(--k-press);
+  text-decoration: none;
+}
+.stage-guide > ul > li > a:hover::after { transform: translateX(3px); color: var(--k-black) }
+
+.stage-guide > p > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border: 1px solid var(--k-black);
+  border-radius: 0;
+  background: var(--k-black);
+  color: var(--k-paper);
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--k-body);
+  letter-spacing: .1em;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.stage-guide > p > a:only-child::after {
+  content: "→";
+  font-family: var(--k-body);
+  font-size: 18px;
+  color: inherit;
+}
+.stage-guide > p > a:only-child:hover { opacity: .82; color: var(--k-paper); text-decoration: none }
+
+.stage-guide table:not([class]) { table-layout: fixed }
+.stage-guide table:not([class]) td:first-child { white-space: normal; font-family: var(--k-body) }
+
+@media (max-width: 48em) {
+  .lesson { font-size: 15.5px; line-height: 1.9 }
+  .lesson h1 { font-size: 25px }
+  .lesson h2 { font-size: 20px }
+  .lesson h3 { font-size: 16.5px }
+  .lesson h1 + p { font-size: 12.5px }
+  .lesson table:not([class]) { font-size: 12.5px }
+  .lesson table:not([class]) :is(td, th) { padding: 8px 9px; min-width: 0 }
+  .lesson table:not([class]) td:first-child { white-space: normal }
+  .stage-guide > h1 { font-size: 34px }
+  .stage-guide > p > a:only-child { width: 100%; box-sizing: border-box }
+}

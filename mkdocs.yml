@@ -1,0 +1,160 @@
+site_name: PQC后量子密码学学习项目
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  font: false
+  logo: assets/kaitian/logo.png
+  favicon: assets/kaitian/logo.png
+  palette:
+    - scheme: default
+      primary: white
+      toggle:
+        icon: material/weather-night
+        name: 切换至深色模式
+    - scheme: slate
+      primary: black
+      toggle:
+        icon: material/weather-sunny
+        name: 切换至浅色模式
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.path
+    - navigation.footer
+    - toc.follow
+
+markdown_extensions:
+  - tables
+  - toc:
+      title: 本页目录
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+
+extra_css:
+  - assets/navigation.css
+
+hooks:
+  - navigation.py
+
+extra:
+  generator: false
+  parts:
+    起步:
+      lessons: 01–13
+      subtitle: 从一张票到一笔授权
+      icon: book-open-page-variant-outline
+    进阶:
+      lessons: 14–26
+      subtitle: 从量子风险到以太坊迁移
+      icon: layers-triple-outline
+    研究:
+      lessons: 27–43
+      subtitle: 从账户交接到毕业作品
+      icon: school-outline
+
+nav:
+  - 首页: index.md
+  - 起步:
+      - 第一阶段 密码学如何工作:
+          - beginner/stage-01/index.md
+          - beginner/stage-01/01.md
+          - beginner/stage-01/02.md
+          - beginner/stage-01/03.md
+          - beginner/stage-01/04.md
+          - beginner/stage-01/case.md
+      - 第二阶段 密码学为什么可以提供保障:
+          - beginner/stage-02/index.md
+          - beginner/stage-02/05.md
+          - beginner/stage-02/06.md
+          - beginner/stage-02/07.md
+          - beginner/stage-02/08.md
+          - beginner/stage-02/09.md
+          - beginner/stage-02/10.md
+          - beginner/stage-02/case.md
+      - 第三阶段 以太坊如何使用密码学:
+          - beginner/stage-03/index.md
+          - beginner/stage-03/11.md
+          - beginner/stage-03/12.md
+          - beginner/stage-03/13.md
+          - beginner/stage-03/case.md
+  - 进阶:
+      - 第四阶段 量子计算带来了什么变化:
+          - advanced/stage-04/index.md
+          - advanced/stage-04/14.md
+          - advanced/stage-04/15.md
+          - advanced/stage-04/16.md
+          - advanced/stage-04/case.md
+      - 第五阶段 后量子密码学如何工作:
+          - advanced/stage-05/index.md
+          - advanced/stage-05/17.md
+          - advanced/stage-05/18.md
+          - advanced/stage-05/19.md
+          - advanced/stage-05/case.md
+      - 第六阶段 以太坊为什么需要全面迁移:
+          - advanced/stage-06/index.md
+          - advanced/stage-06/20.md
+          - advanced/stage-06/21.md
+          - advanced/stage-06/22.md
+          - advanced/stage-06/23.md
+          - advanced/stage-06/24.md
+          - advanced/stage-06/25.md
+          - advanced/stage-06/26.md
+          - advanced/stage-06/case.md
+          - advanced/stage-06/migration-map.md
+          - advanced/stage-06/rewards-diagram.md
+          - advanced/stage-06/account-notes.md
+          - advanced/stage-06/reading-notes.md
+  - 研究:
+      - 第七阶段 以太坊如何进行后量子迁移:
+          - research/stage-07/index.md
+          - research/stage-07/27.md
+          - research/stage-07/28.md
+          - research/stage-07/29.md
+          - research/stage-07/30.md
+          - research/stage-07/31.md
+          - research/stage-07/32.md
+          - research/stage-07/33.md
+          - research/stage-07/34.md
+          - research/stage-07/case.md
+          - research/stage-07/migration-map.md
+          - research/stage-07/allowance-diagram.md
+          - research/stage-07/permissions-diagram.md
+          - research/stage-07/transfer-diagram.md
+          - research/stage-07/account-protocol-notes.md
+          - research/stage-07/app-signature-notes.md
+      - 第八阶段 研究以太坊 PQC 与毕业实践:
+          - research/stage-08/index.md
+          - research/stage-08/35.md
+          - research/stage-08/36.md
+          - research/stage-08/37.md
+          - research/stage-08/38.md
+          - research/stage-08/39.md
+          - research/stage-08/40.md
+          - research/stage-08/41.md
+          - research/stage-08/42.md
+          - research/stage-08/43.md
+          - research/stage-08/project-example.md
+          - research/stage-08/project-epilogue.md
+          - research/stage-08/version-notes.md
+          - research/stage-08/devnet-diagram.md
+          - research/stage-08/topic-diagram.md
+          - research/stage-08/sources-notes.md
+          - research/stage-08/vocabulary-notes.md
+  - 实验:
+      - labs/index.md
+      - labs/01.md
+      - labs/02.md
+      - labs/03.md
+      - labs/04.md
+      - labs/05.md
+      - labs/06.md
+      - labs/07.md
+      - labs/08.md
+
+not_in_nav: |
+  course-details.md
+  course-nav.md
+  glossary.md
+  references.md

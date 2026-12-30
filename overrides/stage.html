@@ -1,0 +1,26 @@
+{% extends "main.html" %}
+{% block content %}
+  {{ page.content }}
+  {% if page.parent.children | length > 1 %}
+    <nav class="stage-lessons" aria-label="本阶段讲次">
+      {% for lesson in page.parent.children if not lesson.is_index %}
+        <a href="{{ lesson.url | url }}">
+          {{ lesson.title | e }}
+          <span class="md-icon">{% include ".icons/material/chevron-right.svg" %}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% else %}
+    {% set part = page.parent.parent %}
+    {% for group in part.children if group.children and not group.children[0].is_index %}
+      <nav class="part-lessons" aria-label="{{ group.title }}">
+        <div>{{ part.title }} · {{ group.title }}<span>尚未按阶段分组</span></div>
+        <ul>
+          {% for lesson in group.children %}
+            <li><a href="{{ lesson.url | url }}">{{ lesson.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

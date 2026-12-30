@@ -1,0 +1,23 @@
+{% if page and (page.previous_page or page.next_page) %}
+<footer class="md-footer">
+  <nav class="md-footer__inner md-grid" aria-label="讲次导航">
+    {% for target, direction, label in [
+      (page.previous_page, "prev", "上一讲"),
+      (page.next_page, "next", "下一讲")
+    ] if target %}
+      <a class="md-footer__link md-footer__link--{{ direction }}" href="{{ target.url | url }}">
+        {% if direction == 'prev' %}
+          <span class="md-footer__button md-icon">{% include ".icons/material/arrow-left.svg" %}</span>
+        {% endif %}
+        <div class="md-footer__title">
+          <span class="md-footer__direction">{{ label.replace("讲", "篇") if target.meta.kind == "case" else label }}</span>
+          <div class="md-ellipsis">{{ target.title | e }}</div>
+        </div>
+        {% if direction == 'next' %}
+          <span class="md-footer__button md-icon">{% include ".icons/material/arrow-right.svg" %}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </nav>
+</footer>
+{% endif %}

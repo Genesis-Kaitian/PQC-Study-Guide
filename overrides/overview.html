@@ -1,0 +1,74 @@
+{% extends "main.html" %}
+{% block content %}
+  <div class="roadmap">
+    <div class="roadmap-header">
+      <div class="roadmap-title">
+        <h1>课程总览</h1>
+        <span class="ink-en" aria-hidden="true">Post-Quantum Cryptography</span>
+      </div>
+    </div>
+    <div class="ink-hero-bar">
+      <div class="ink-flourish" aria-hidden="true"></div>
+      <span class="roadmap-meta">3 个部分 · 8 个阶段 · 43 讲 · 66 个实验</span>
+    </div>
+    {% for part in nav.items if part.children and part.title in config.extra.parts %}
+      {% set info = config.extra.parts[part.title] %}
+      <section class="course-part">
+        <div class="part-heading">
+          <span class="md-icon">{% include ".icons/material/" ~ info.icon ~ ".svg" %}</span>
+          <h2>{{ part.title }}<small>{{ info.lessons }} 讲</small></h2>
+          <p>{{ info.subtitle }}</p>
+        </div>
+        <div class="stage-list">
+          {% for stage in part.children if '阶段' in stage.title %}
+            {% set name = stage.title.split(' ', 1) %}
+            {% set entrance = stage.children[0] if stage.children else stage %}
+            <a href="{{ entrance.url | url }}">
+              <span class="stage-order">{{ name[0] }}</span>
+              <span>{{ name[1] }}</span>
+              <span class="md-icon">{% include ".icons/material/chevron-right.svg" %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+    {% set lab_part = nav.items | selectattr('title', 'equalto', '实验') | first %}
+    {% if lab_part %}
+      {% set lab_index = lab_part.children | selectattr('is_index') | first %}
+      <section class="course-part lab-part">
+        <div class="part-heading">
+          <span class="md-icon">{% include ".icons/material/flask-outline.svg" %}</span>
+          <h2>实验<small>66 个</small></h2>
+          <p>58 个随堂实验 · 7 个阶段综合实验 · 1 个毕业项目</p>
+          {% if lab_index %}
+            <a class="lab-overview-link" href="{{ lab_index.url | url }}">实验说明与离线包下载</a>
+          {% endif %}
+        </div>
+        <div class="stage-list">
+          {% for item in lab_part.children if not item.is_index %}
+            {% set seg = item.title.split('·') %}
+            {% set left = seg[0].strip() %}
+            {% set name = left.split(' ', 1) %}
+            <a href="{{ item.url | url }}">
+              <span class="stage-order">{{ seg[1].strip() if seg | length > 1 else name[0] }}</span>
+              <span>{{ name[1] if name | length > 1 else left }}</span>
+              <span class="md-icon">{% include ".icons/material/chevron-right.svg" %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    <section class="course-reference">
+      <div class="reference-heading">
+        <h2>全课资料与查阅</h2>
+        <span>课程详情 · 27 段阅读安排 · 99 个术语 · 113 份原文</span>
+      </div>
+      <div class="reference-list">
+        <a href="{{ 'course-details/' | url }}"><strong>课程详情</strong><span>学习路线、直播课件与实验链接</span></a>
+        <a href="{{ 'course-nav/' | url }}"><strong>全课导航</strong><span>43 讲与 27 段阅读安排</span></a>
+        <a href="{{ 'glossary/' | url }}"><strong>术语速查</strong><span>99 个词与相近概念</span></a>
+        <a href="{{ 'references/' | url }}"><strong>原文索引</strong><span>113 份标准、提案与研究资料</span></a>
+      </div>
+    </section>
+  </div>
+{% endblock %}
