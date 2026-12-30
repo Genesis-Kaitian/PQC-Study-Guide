@@ -1,6 +1,6 @@
-# PQC后量子密码学学习项目
+# PQC 后量子密码学学习项目
 
-开天 Genesis 旗下的以太坊后量子密码学（PQC）共学网站，基于 MkDocs Material 构建为纯静态站点，视觉风格对齐开天官网（暖纸底、墨色、宋体与书法标题、细线与水墨元素），支持浅色 / 深色模式。
+基于 MkDocs Material 构建为纯静态站点，视觉风格对齐开天官网（暖纸底、墨色、宋体与书法标题、细线与水墨元素），支持浅色 / 深色模式。
 
 仓库地址：`https://github.com/Genesis-Kaitian/PQC-Study-Guide`
 
